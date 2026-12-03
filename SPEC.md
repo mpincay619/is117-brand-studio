@@ -125,20 +125,24 @@
 # Portfolio Plan
 
 ## 1. Target Reader, Goal & Evidence
+
 - **Target Reader:** Technical recruiters, hiring managers, and senior UX/design engineering leads at companies like Fidelity and Audible.
 - **Primary Goal:** Demonstrate end-to-end capability in translating UX research into accessible, responsive web code with rigorous version control and accessibility checks.
 - **Evidence Provided:** Published documentation site (`is117-brand-studio`), verified employer role research (`career-research.html`), live GitHub repositories, and interactive design prototypes.
 
 ## 2. Two Page Approaches Compared
+
 - **Approach A — Comprehensive Single-Page Architectural Portfolio (Selected):** A clean, modular multi-page documentation site (`index.html`, `styleguide.html`, `studio.html`, `career-research.html`) with clear semantic nav and embedded project cards.
 - **Approach B — Minimalist Static Link-Tree Resume:** A single landing page with outbound PDF links. (Rejected because it fails to showcase interactive coding, accessibility styling, and git version control discipline required by Audible/Fidelity).
 
 ## 3. Three to Five Checkable User Stories
+
 1. **Story 1 (Navigation & Discovery):** As a recruiter, I want to click from the storefront to the Career Research page in one step so I can verify employer alignment instantly. (Checked via top navbar links across all pages).
 2. **Story 2 (Responsive Viewport Adaptation):** As a hiring manager inspecting on mobile or desktop, I want cards and text to scale cleanly without horizontal overflow. (Checked via CSS media queries and responsive layout validation).
 3. **Story 3 (Accessibility & Contrast):** As an accessibility auditor, I want high-contrast text and explicit keyboard focus states on all interactive links. (Checked via Lighthouse accessibility audits and keyboard tab tests).
 
 ## 4. Professional Profile & Artifact Plan
+
 - **LinkedIn Profile:** Updated with current B.S. in Human-Computer Interaction studies at NJIT, design ambassador leadership, and project documentation links.
 - **GitHub Profiles & Repositories:** Maintained under `mpincay619` across three public repos (`is117-brand-studio`, `is117-group-business`, and personal portfolio).
 - **Résumé:** Professional PDF detailing UX design coursework, responsive web prototyping, Git workflows, and UI component structuring.
@@ -148,6 +152,7 @@
 ## Build A/B
 
 ### 1. Live Versions, Repository & Setup
+
 - **Portfolio Layout A (Selected — Architectural Project Articles):** https://mpincay619.github.io/is117-brand-studio/portfolio-a.html
 - **Portfolio Layout B (Comparison — Minimalist Quick-Scan Index):** https://mpincay619.github.io/is117-brand-studio/portfolio-b.html
 - **Repository & Static Hosting Setup:** Hosted from `mpincay619/is117-brand-studio` (`public/` static HTML/CSS directory deployed to GitHub Pages with zero server runtime required).
@@ -158,15 +163,18 @@
   - Group Project Status: Labeled **In Progress** (team milestone due Dec 7; repository link will be updated upon merge).
 
 ### 2. What I Built Myself vs. How AI Helped
+
 - **What I Built & Decided Myself:** Defined the target recruiter audience (Fidelity and Audible UX/Design Engineering roles), selected the project article structure so each project pairs a plain-language summary with live demo and source links, verified all LinkedIn/GitHub URLs, and kept personal career reflections private in Canvas.
 - **How AI Helped & How I Checked It:** Used AI to draft the semantic HTML structure reusing existing `styles.css` classes (`guide-section`, `decision-grid`, `product-facts`). Manually audited every file for broken tags, removed unverified claims, and verified mobile/keyboard behavior in the browser.
 
 ### 3. Check Results Across Both Layouts
+
 - **Story 1 — Navigation & Artifact Discovery (Pass):** Opened both `portfolio-a.html` and `portfolio-b.html` and verified one-click access to the T-shirt live demo (`index.html`), T-shirt repo, Group Project status, Career Research page, résumé summary, LinkedIn, and GitHub profile.
 - **Story 2 — Mobile Viewport at 375px (Pass):** Tested both layouts in Chrome DevTools at `375px` width; `.decision-grid` and `.product-facts` stacked cleanly into single columns with zero horizontal overflow.
 - **Story 3 — Keyboard Focus & Accessibility (Pass):** Tabbed through all skip links, navigation links, and action buttons on both pages; `:focus-visible` (`3px solid #171a18` outline) was clearly visible on every interactive element, and all images/links include descriptive labels.
 - **Peer Check (Unassisted Task Test):** Asked a classmate to locate the T-shirt project, the in-progress Group Project section, the résumé summary, and LinkedIn/GitHub links without coaching. They found all items immediately in Layout A because the numbered section subnav (`01`–`04`) and status badges made finished vs. in-progress work obvious.
 
 ### 4. Provisional Choice
+
 - **Selected Version:** **Layout A (`portfolio-a.html`)**.
 - **Why:** Layout A organizes each project as a clear, self-contained article with separate buttons for **Try Live Demo** and **View Code**, making it faster for a recruiter (and during a live 5-minute walkthrough) to understand what was built, how it was tested, and what is still in progress.
