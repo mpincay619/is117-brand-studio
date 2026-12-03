@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Matthew Pincay — NJIT B.S. Human-Computer Interaction portfolio featuring UX research, accessible front-end builds, and project case studies."
+    />
+    <title>Matthew Pincay — Portfolio (Layout A: Architectural Articles)</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <aside class="starter-notice" aria-label="Portfolio version notice">
+      <span>
+        <strong>Portfolio Layout A / Architectural Articles.</strong> Comparing
+        modular project articles against <a href="portfolio-b.html">Layout B (Minimalist Index)</a>.
+      </span>
+      <a href="https://github.com/mpincay619/is117-brand-studio/blob/main/SPEC.md#build-ab">
+        View Build A/B Record <span aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>
+
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html" aria-label="TENSILE storefront home">
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="TENSILE wordmark"
+          width="175"
+          height="26"
+        />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="studio.html">Studio</a>
+        <a class="nav-link" href="career-research.html">Career research</a>
+        <a class="nav-link" href="portfolio-a.html" aria-current="page">Portfolio</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="page-hero wrap" aria-labelledby="portfolio-title">
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> Matthew Pincay &middot; NJIT B.S. HCI
+        </p>
+        <h1 id="portfolio-title">UX Research &amp; Accessible Web Builds.</h1>
+        <p class="hero-summary">
+          <strong>Target Roles:</strong> UX / Design Engineering at Fidelity and Audible.
+          Organized as concise project articles with live demos, source code, and peer-checked decisions.
+        </p>
+      </section>
+
+      <nav class="page-subnav wrap" aria-label="Portfolio sections">
+        <a class="section-link" href="#tshirt-article">01. T-Shirt Storefront</a>
+        <a class="section-link" href="#group-article">02. Group Business (In Progress)</a>
+        <a class="section-link" href="#career-article">03. Employer Research</a>
+        <a class="section-link" href="#resume-section">04. R&eacute;sum&eacute; &amp; Profiles</a>
+      </nav>
+
+      <!-- Article 1: T-Shirt Storefront -->
+      <article id="tshirt-article" class="guide-section wrap" aria-labelledby="tshirt-heading">
+        <div class="section-heading">
+          <span class="section-number">01 / Finished Build</span>
+          <h2 id="tshirt-heading">TENSILE T-Shirt Storefront</h2>
+          <p>Individual project translating garment research into an accessible product page.</p>
+        </div>
+        <div class="guide-content">
+          <span class="draft-label">Status: Complete &amp; Peer-Reviewed</span>
+          <div class="decision-grid">
+            <div>
+              <h3>What I Built &amp; Decided</h3>
+              <p>
+                Designed a high-contrast product page for a hypothetical 280 GSM heavyweight white tee ($42 USD)
+                with explicit S&ndash;XL chest measurements and keyboard-accessible size validation.
+              </p>
+            </div>
+            <div>
+              <h3>What I Learned</h3>
+              <p>
+                Separating observed competitor facts from hypothetical classroom specs prevents misleading claims,
+                and visible <code>:focus-visible</code> outlines make keyboard navigation effortless.
+              </p>
+            </div>
+            <div>
+              <h3>Peer Review &amp; Verification</h3>
+              <p>
+                Resolved <a href="https://github.com/mpincay619/is117-brand-studio/issues/2">GitHub Issue #2</a>
+                by adding hypothetical collar ribbing (1.25&quot;) and shrinkage (&lt;1%) specs across HTML and Markdown.
+              </p>
+            </div>
+          </div>
+          <div class="button-samples" style="margin-top: 1.5rem;">
+            <a class="button button-primary" href="index.html">
+              Try Live T-Shirt Demo <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="button button-secondary" href="https://github.com/mpincay619/is117-brand-studio">
+              View T-Shirt Code <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 2: Group Business Project -->
+      <article id="group-article" class="guide-section wrap" aria-labelledby="group-heading">
+        <div class="section-heading">
+          <span class="section-number">02 / In Progress</span>
+          <h2 id="group-heading">Group Business Project</h2>
+          <p>Collaborative customer workflow currently in active team development.</p>
+        </div>
+        <div class="guide-content">
+          <span class="draft-label">Status: In Progress (Team Checkpoint Dec 7)</span>
+          <div class="decision-grid">
+            <div>
+              <h3>Finished Work</h3>
+              <p>
+                Completed individual Research and Plan scoping for a single-task customer workflow,
+                plus peer issue reviews on teammate repositories.
+              </p>
+            </div>
+            <div>
+              <h3>My Planned Contribution</h3>
+              <p>
+                Building the accessible customer task flow, mobile layout checks, and keyboard focus verification
+                in our shared team repository before the Dec 7 milestone.
+              </p>
+            </div>
+            <div>
+              <h3>Peer Review &amp; Record</h3>
+              <p>
+                Tracked via <a href="https://github.com/mpincay619/is117-brand-studio/issues">GitHub Issues</a>;
+                this article will link directly to the live team demo and shared repository once merged.
+              </p>
+            </div>
+          </div>
+          <div class="button-samples" style="margin-top: 1.5rem;">
+            <a class="button button-secondary" href="https://github.com/mpincay619?tab=repositories">
+              View GitHub Repositories <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 3: Career Research -->
+      <article id="career-article" class="guide-section wrap" aria-labelledby="career-heading">
+        <div class="section-heading">
+          <span class="section-number">03 / Research Evidence</span>
+          <h2 id="career-heading">UX &amp; Design Engineering Research</h2>
+          <p>Verified role comparison aligning HCI coursework with industry accessibility standards.</p>
+        </div>
+        <div class="guide-content">
+          <span class="draft-label">Status: Verified Public Summary</span>
+          <p class="guide-note">
+            Compared real job postings at Fidelity Investments and Audible (Amazon) to identify core expectations:
+            WCAG accessibility compliance, semantic HTML/CSS, and evidence-backed design decisions.
+          </p>
+          <div class="button-samples" style="margin-top: 1.5rem;">
+            <a class="button button-primary" href="career-research.html">
+              Open Career Research Page <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="button button-secondary" href="https://github.com/mpincay619/is117-brand-studio/blob/main/public/career-research.html">
+              View Page Source <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 4: Resume Draft & Links -->
+      <section id="resume-section" class="guide-section wrap" aria-labelledby="resume-heading">
+        <div class="section-heading">
+          <span class="section-number">04 / R&eacute;sum&eacute; Draft</span>
+          <h2 id="resume-heading">Matthew Pincay</h2>
+          <p>Newark, NJ &middot; B.S. Human-Computer Interaction, NJIT</p>
+        </div>
+        <div class="guide-content">
+          <div class="decision-grid">
+            <div>
+              <h3>Education</h3>
+              <p>
+                <strong>New Jersey Institute of Technology (NJIT)</strong><br />
+                B.S. in Human-Computer Interaction (HCI). Focus on user research, usability testing, and accessible interface design.
+              </p>
+            </div>
+            <div>
+              <h3>Technical &amp; UX Skills</h3>
+              <p>
+                Semantic HTML5, CSS Grid/Flexbox, JavaScript (DOM &amp; Web Storage), WCAG Accessibility Auditing, Git &amp; GitHub Workflows, Wireframing &amp; Usability Testing.
+              </p>
+            </div>
+            <div>
+              <h3>Selected Coursework</h3>
+              <p>
+                <strong>IS 117 — Website Development:</strong> Built and peer-tested responsive, accessible web prototypes with automated linting and issue-tracked revisions.
+              </p>
+            </div>
+          </div>
+          <div class="button-samples" style="margin-top: 1.5rem;">
+            <a class="button button-primary" href="https://www.linkedin.com/in/matthew-pincay-340939368/">
+              LinkedIn Profile <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="button button-secondary" href="https://github.com/mpincay619">
+              GitHub Profile (mpincay619) <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="button button-secondary" href="https://github.com/mpincay619/is117-brand-studio">
+              Portfolio Repository <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        Matthew Pincay <span class="footer-separator"> / </span> NJIT Human-Computer Interaction
+      </p>
+      <p class="footer-tagline">
+        Portfolio Layout A &middot; <a href="portfolio-b.html">Compare Layout B</a>
+      </p>
+      <a href="https://github.com/mpincay619/is117-brand-studio/blob/main/SPEC.md#build-ab">
+        Build A/B Record <span aria-hidden="true">&rarr;</span>
+      </a>
+    </footer>
+  </body>
+</html>
