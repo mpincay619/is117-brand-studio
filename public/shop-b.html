@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="TENSILE T-Shirt Store Version B — Compact spec sheet and quick demo checkout with persistent localStorage order history."
+    />
+    <title>TENSILE Tee — Build B (Compact Spec &amp; Checkout)</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="shop.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <aside class="starter-notice" aria-label="T-shirt store A/B version notice">
+      <span>
+        <strong>T-Shirt Store Build B / Compact Spec Layout.</strong> Comparing
+        against <a href="index.html">Build A (Editorial Product Page)</a>.
+      </span>
+      <a
+        href="https://github.com/mpincay619/is117-brand-studio/blob/main/SPEC.md#build-ab"
+      >
+        View Build A/B Record <span aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>
+
+    <header class="site-header wrap">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="TENSILE storefront home"
+      >
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="TENSILE wordmark"
+          width="175"
+          height="26"
+        />
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Build A</a>
+        <a class="nav-link" href="shop-b.html" aria-current="page">Build B</a>
+        <a class="nav-link" href="styleguide.html">Style guide</a>
+        <a class="nav-link" href="studio.html">Studio</a>
+        <a class="nav-link" href="portfolio-a.html">Portfolio</a>
+      </nav>
+      <a class="bag-link" href="#demo-bag" aria-label="View demo bag">
+        Demo bag <span id="bag-count" class="bag-count">0</span>
+      </a>
+    </header>
+
+    <main id="main">
+      <section class="product-section wrap" aria-labelledby="product-title">
+        <div class="product-information">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Build B /
+            Scannable Spec Checkout
+          </p>
+          <h1 id="product-title">TENSILE Heavyweight Tee</h1>
+          <p class="product-intro">
+            Side-by-side size measurements and immediate order confirmation for
+            fast A/B comparison (hypothetical classroom concept data).
+          </p>
+
+          <div class="price-row">
+            <p class="price">$42 <span>USD</span></p>
+            <span class="micro-label">Hypothetical demo price</span>
+          </div>
+
+          <form id="product-form" class="product-form" novalidate>
+            <fieldset aria-describedby="size-help size-error">
+              <legend>Select size (chest width)</legend>
+              <p id="size-help" class="field-help">
+                S = 21&quot; &middot; M = 22.5&quot; &middot; L = 24&quot;
+                &middot; XL = 25.5&quot; (hypothetical pre-shrunk specs).
+              </p>
+              <div class="size-options">
+                <label class="size-option">
+                  <input type="radio" name="size" value="S" /><span>S</span>
+                </label>
+                <label class="size-option">
+                  <input type="radio" name="size" value="M" /><span>M</span>
+                </label>
+                <label class="size-option">
+                  <input type="radio" name="size" value="L" /><span>L</span>
+                </label>
+                <label class="size-option">
+                  <input type="radio" name="size" value="XL" /><span>XL</span>
+                </label>
+              </div>
+              <p id="size-error" class="field-error" role="alert" hidden>
+                Choose a size before adding the shirt to your demo bag.
+              </p>
+            </fieldset>
+
+            <button class="button button-primary add-button" type="submit">
+              Place Demo Order ($42) <span aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <p class="demo-disclaimer">
+            Hypothetical classroom demo. Fake order data is stored locally in
+            your browser via localStorage; no real payment or personal info is
+            processed.
+          </p>
+
+          <dl class="product-facts">
+            <div>
+              <dt>Fabric Spec</dt>
+              <dd>280 GSM Combed Cotton (Hypothetical)</dd>
+            </div>
+            <div>
+              <dt>Collar &amp; Shrinkage</dt>
+              <dd>1.25&quot; Bound Rib &middot; &lt;1% Tolerance (Concept)</dd>
+            </div>
+            <div>
+              <dt>A/B Variant</dt>
+              <dd>
+                Version B (Compact Spec) &mdash;
+                <a href="index.html">Compare Version A</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="product-visual">
+          <div class="visual-label">
+            <span>001 / Spec Sheet</span><span>Version B</span>
+          </div>
+          <img
+            class="shirt-image"
+            src="assets/white-shirt.svg"
+            alt="TENSILE heavyweight white boxy T-shirt concept"
+            width="800"
+            height="880"
+            fetchpriority="high"
+          />
+          <div class="image-caption">
+            <span>Optic White &middot; Hypothetical Classroom Spec.</span>
+            <span aria-hidden="true">&bull;</span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="demo-bag"
+        class="bag-section wrap"
+        aria-labelledby="bag-title"
+      >
+        <div>
+          <p class="eyebrow">Persistent Browser Storage</p>
+          <h2 id="bag-title">Demo bag &amp; order history.</h2>
+        </div>
+        <div class="bag-details">
+          <p
+            id="bag-status"
+            class="bag-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Your demo bag is empty. Choose a size to try it.
+          </p>
+          <ul id="bag-items" class="bag-items"></ul>
+          <h3>Saved Demo Order History</h3>
+          <ul id="order-history" class="bag-items"></ul>
+          <button id="clear-bag" class="text-button" type="button" disabled>
+            Clear demo bag &amp; orders
+          </button>
+          <p class="field-help">
+            Orders save to localStorage—copy a reference number and total,
+            reload the page, and confirm both remain in order history.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        TENSILE Brand Studio <span class="footer-separator"> / </span> T-Shirt
+        Build A/B
+      </p>
+      <p class="footer-tagline">
+        Version B &middot; <a href="index.html">Switch to Version A</a>
+      </p>
+      <a
+        href="https://github.com/mpincay619/is117-brand-studio/blob/main/SPEC.md#build-ab"
+      >
+        Build A/B Record <span aria-hidden="true">&rarr;</span>
+      </a>
+    </footer>
+  </body>
+</html>

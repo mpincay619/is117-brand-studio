@@ -178,3 +178,15 @@
 
 - **Selected Version:** **Layout A (`portfolio-a.html`)**.
 - **Why:** Layout A organizes each project as a clear, self-contained article with separate buttons for **Try Live Demo** and **View Code**, making it faster for a recruiter (and during a live 5-minute walkthrough) to understand what was built, how it was tested, and what is still in progress.
+
+## T-Shirt Build A/B
+
+- **Published Versions:**
+  - **Version A (Editorial Product Page):** `https://mpincay619.github.io/is117-brand-studio/index.html` — Visual-first layout (`white-shirt.svg` on the left, product specs and size form on the right).
+  - **Version B (Compact Spec & Checkout):** `https://mpincay619.github.io/is117-brand-studio/shop-b.html` — Faster chest-measurement summary (`S = 21"`, `M = 22.5"`, `L = 24"`, `XL = 25.5"`) paired with immediate order confirmation and `localStorage` order history.
+- **Persistent `localStorage` Order Flow:** Both versions share `public/shop.js` and store simulated demo orders under `tensile_ab_orders_v1` in `localStorage`. Submitting without a size triggers `#size-error` and `aria-invalid="true"`; submitting a valid size creates a demo order reference (`TNS-...`), `$42 USD` total, and renders it under **Saved Demo Order History** across page reloads.
+- **Check Results & Demo Order Verification:**
+  - **Size, Quantity, Total & Invalid Entry:** Tested submitting without a size (shows alert error and focuses first size input) and submitting a valid size (adds 1 item to bag and calculates `$42 USD` total).
+  - **Reload Persistence:** Placed a simulated demo order using fake buyer information (`Alex Demo (Fake Order)`), copied its reference code and `$42 USD` total, reloaded the page in the same browser, and confirmed both remained visible in **Saved Demo Order History**.
+  - **Peer / Classmate Walk-Through Notes:** Walkthrough notes from testing with a classmate without coaching—recording any hesitation points on sizing/checkout—will be added here before final review.
+- **Launch Choice:** **Version B (`shop-b.html`)** is selected for quick size-to-checkout flow because chest measurements and order history are immediately scannable alongside the form, while keeping Version A (`index.html`) linked for comparison.

@@ -9,85 +9,142 @@
   const bagStatus = document.querySelector("#bag-status");
   const bagItems = document.querySelector("#bag-items");
   const clearBag = document.querySelector("#clear-bag");
+  const orderHistoryList = document.querySelector("#order-history");
   const sizes = ["S", "M", "L", "XL"];
+  const priceUsd = 42;
+  const storageKey = "tensile_ab_orders_v1";
+
   const bag = [];
 
-  const renderBag = () => {
-    bagCount.textContent = String(bag.length);
-    clearBag.disabled = bag.length === 0;
-    bagItems.replaceChildren();
-    sizes.forEach((size) => {
-      const quantity = bag.filter((item) => item === size).length;
-      if (!quantity) return;
-      const item = document.createElement("li");
-      item.textContent = `TENSILE Heavyweight Tee · Size ${size} · Quantity ${quantity}`;
-      bagItems.append(item);
-    });
+  const loadOrders = () => {
+    try {
+      const raw = window.localStorage.getItem(storageKey);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
   };
 
-  // Load any previously persisted SQLite orders when running on local Node server
-  fetch("/api/orders")
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (!data?.orders?.length) return;
-      const latest = data.orders[0];
-      bagStatus.textContent = `SQLite order history loaded (${data.orders.length} saved). Latest: #${latest.id} — Size ${latest.size} ($${latest.total_usd} USD).`;
-    })
-    .catch(() => {
-      // Static GitHub Pages preview mode (no local SQLite server running)
-    });
+  const saveOrders = (orders) => {
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(orders));
+    } catch {
+      // Ignore storage quota or private-mode restrictions
+    }
+  };
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const selected = form.querySelector('input[name="size"]:checked');
-    if (!selected || !sizes.includes(selected.value)) {
-      sizeError.hidden = false;
-      form.querySelectorAll('input[name="size"]').forEach((input) => {
-        input.setAttribute("aria-invalid", "true");
-      });
-      form.querySelector('input[name="size"]').focus();
+  let orders = loadOrders();
+
+  const createOrderRef = () => {
+    const stamp = Date.now().toString(36).toUpperCase().slice(-5);
+    const rand = Math.floor(100 + Math.random() * 900);
+    return `TNS-${stamp}-${rand}`;
+  };
+
+  const renderOrderHistory = () => {
+    if (!orderHistoryList) return;
+    orderHistoryList.replaceChildren();
+
+    if (orders.length === 0) {
+      const empty = document.createElement("li");
+      empty.textContent = "No saved demo orders yet.";
+      orderHistoryList.append(empty);
       return;
     }
 
-    sizeError.hidden = true;
-    bag.push(selected.value);
-    renderBag();
-    const itemWord = bag.length === 1 ? "item" : "items";
+    orders.forEach((order) => {
+      const item = document.createElement("li");
+      item.textContent = `Ref ${order.ref} · ${order.buyer} · Size ${order.size} · Qty ${order.quantity} · Total $${order.totalUsd} USD`;
+      orderHistoryList.append(item);
+    });
+  };
 
-    try {
-      const response = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerName: "Simulated Buyer (IS117 Demo)",
-          size: selected.value,
-          quantity: 1,
-        }),
+  const renderBag = () => {
+    if (bagCount) {
+      bagCount.textContent = String(bag.length);
+    }
+    if (clearBag) {
+      clearBag.disabled = bag.length === 0 && orders.length === 0;
+    }
+    if (bagItems) {
+      bagItems.replaceChildren();
+      sizes.forEach((size) => {
+        const quantity = bag.filter((item) => item === size).length;
+        if (!quantity) return;
+        const item = document.createElement("li");
+        item.textContent = `TENSILE Heavyweight Tee · Size ${size} · Quantity ${quantity}`;
+        bagItems.append(item);
       });
-      if (response.ok) {
-        const { order } = await response.json();
-        bagStatus.textContent = `Simulated checkout saved to SQLite (Order #${order.id} · Size ${order.size} · $${order.total_usd} USD). Bag has ${bag.length} ${itemWord}.`;
-        return;
-      }
-    } catch {
-      // Fallback for static GitHub Pages preview
+    }
+    renderOrderHistory();
+  };
+
+  if (orders.length > 0 && bagStatus) {
+    const latest = orders[0];
+    bagStatus.textContent = `Order history restored (${orders.length} saved). Latest: Ref ${latest.ref} · Size ${latest.size} · Total $${latest.totalUsd} USD.`;
+  }
+
+  renderBag();
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const selected = form.querySelector('input[name="size"]:checked');
+    if (!selected || !sizes.includes(selected.value)) {
+      if (sizeError) sizeError.hidden = false;
+      form.querySelectorAll('input[name="size"]').forEach((input) => {
+        input.setAttribute("aria-invalid", "true");
+      });
+      const firstSize = form.querySelector('input[name="size"]');
+      if (firstSize) firstSize.focus();
+      return;
     }
 
-    bagStatus.textContent = `Added a TENSILE Heavyweight Tee in size ${selected.value} ($42 USD simulated checkout). Your demo bag has ${bag.length} ${itemWord}.`;
+    if (sizeError) sizeError.hidden = true;
+    form.querySelectorAll('input[name="size"]').forEach((input) => {
+      input.removeAttribute("aria-invalid");
+    });
+
+    bag.push(selected.value);
+
+    const order = {
+      ref: createOrderRef(),
+      buyer: "Alex Demo (Fake Order)",
+      size: selected.value,
+      quantity: 1,
+      totalUsd: priceUsd,
+      createdAt: new Date().toISOString(),
+    };
+
+    orders = [order, ...orders];
+    saveOrders(orders);
+    renderBag();
+
+    const itemWord = bag.length === 1 ? "item" : "items";
+    if (bagStatus) {
+      bagStatus.textContent = `Demo order saved — Ref ${order.ref} · Size ${order.size} · Total $${order.totalUsd} USD. Bag has ${bag.length} ${itemWord}. Reload the page to verify it stays in Order History.`;
+    }
   });
 
   form.addEventListener("change", () => {
-    sizeError.hidden = true;
+    if (sizeError) sizeError.hidden = true;
     form.querySelectorAll('input[name="size"]').forEach((input) => {
       input.removeAttribute("aria-invalid");
     });
   });
 
-  clearBag.addEventListener("click", () => {
-    bag.length = 0;
-    renderBag();
-    bagStatus.textContent =
-      "Your demo bag is empty. Choose a size to try it again.";
-    form.querySelector('input[name="size"]:checked')?.focus();
-  });
+  if (clearBag) {
+    clearBag.addEventListener("click", () => {
+      bag.length = 0;
+      orders = [];
+      saveOrders(orders);
+      renderBag();
+      if (bagStatus) {
+        bagStatus.textContent =
+          "Your demo bag and saved order history are cleared. Choose a size to try it again.";
+      }
+      const checked = form.querySelector('input[name="size"]:checked');
+      if (checked) checked.focus();
+    });
+  }
 })();
