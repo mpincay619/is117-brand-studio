@@ -190,3 +190,10 @@
   - **Reload Persistence:** Placed a simulated demo order using fake buyer information (`Alex Demo (Fake Order)`), copied its reference code and `$42 USD` total, reloaded the page in the same browser, and confirmed both remained visible in **Saved Demo Order History**.
 - **Peer / Classmate Walk-Through Notes:** Had a classmate try placing a demo order for a size M tee in both Version A (`index.html`) and Version B (`shop-b.html`) without coaching. On Version A, they paused briefly to scan down toward the form/bag section after reading the hero copy, whereas on Version B they spotted the chest measurements (`M = 22.5"`) and order button right away; both versions saved the order (`TNS-D6PJC-906`, `$42 USD`) across a reload, reinforcing the choice of Version B (`shop-b.html`) for launch.
 - **Launch Choice:** **Version B (`shop-b.html`)** is selected for quick size-to-checkout flow because chest measurements and order history are immediately scannable alongside the form, while keeping Version A (`index.html`) linked for comparison.
+
+## T-Shirt Improve
+
+- **Issue & Launch Version Tested:** Linked GitHub Issue `#3` on **Version B (`shop-b.html`)** — `https://mpincay619.github.io/is117-brand-studio/shop-b.html` (with Version A `index.html` kept live for comparison).
+- **Walkthrough & Friction Point:** During a walkthrough of placing a demo order (`TNS-D6PJC-906`, `$42 USD`) and reloading on `shop-b.html`, locating **Saved Demo Order History** required scrolling past the product section because the header navigation had no direct link to saved orders.
+- **Change Made:** Added `<a class="nav-link" href="#order-history">Order history</a>` to the primary header navigation in `public/shop-b.html` so shoppers can jump directly to saved orders after reloading.
+- **Retry & Checks:** Retried the order and reload flow on `shop-b.html`, clicked **Order history** in the header to verify the saved reference and `$42 USD` total, checked mobile layout (`375px` width, no horizontal overflow) and navigation links, and ran `html-validate` and `npm.cmd run test:e2e`.
