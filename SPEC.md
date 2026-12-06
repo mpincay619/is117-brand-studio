@@ -197,3 +197,10 @@
 - **Walkthrough & Friction Point:** During a walkthrough of placing a demo order (`TNS-D6PJC-906`, `$42 USD`) and reloading on `shop-b.html`, locating **Saved Demo Order History** required scrolling past the product section because the header navigation had no direct link to saved orders.
 - **Change Made:** Added `<a class="nav-link" href="#order-history">Order history</a>` to the primary header navigation in `public/shop-b.html` so shoppers can jump directly to saved orders after reloading.
 - **Retry & Checks:** Retried the order and reload flow on `shop-b.html`, clicked **Order history** in the header to verify the saved reference and `$42 USD` total, checked mobile layout (`375px` width, no horizontal overflow) and navigation links, and ran `html-validate` and `npm.cmd run test:e2e`.
+
+## Portfolio Improve
+
+- **Issue & Launch Layout Tested:** Linked GitHub Issue `#4` on **Layout A (`portfolio-a.html`)** — `https://mpincay619.github.io/is117-brand-studio/portfolio-a.html` (with Layout B `portfolio-b.html` kept live for comparison).
+- **Walkthrough & Friction Point:** During a walkthrough checking target role, individual contribution, case studies, résumé, profiles, and repositories on `portfolio-a.html`, finding section jump targets required scrolling down because the top navigation lacked direct anchor links for case studies, résumé, and profiles/repos.
+- **Change Made:** Added direct jump links (`#case-studies`, `#resume`, `#profiles`) to `<nav class="main-nav">` in `public/portfolio-a.html` and ensured group work status and individual contribution remain clearly labeled.
+- **Retry & Checks:** Retried navigating `portfolio-a.html`, verified mobile layout (`375px` width, zero horizontal overflow) and links, and ran `html-validate` and `npm.cmd run test:e2e`.
