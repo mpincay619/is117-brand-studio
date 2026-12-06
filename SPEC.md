@@ -230,3 +230,22 @@
 - **Keyboard & Phone Checks:** Verify full `Tab` / `Shift+Tab` / `Enter` flow with visible `:focus-visible` rings, and test at `375px` mobile width with zero horizontal overflow.
 - **Private Data Protection:** Use placeholder demo company data only, enforce a visible **Demo only — do not enter real tax IDs or payment info** notice, and include a **Clear Saved Demo Quotes** button to wipe `localStorage`.
 - **Measurement Plan:** Measure **Quote Completion Rate** (percentage of visitors who interact with the tier selector and save a valid demo quote) using lightweight client-side event counters (`localStorage` session counter) and Playwright end-to-end flow checks.
+
+## Group Business Build A/B
+
+### Team Contributions & Cross-Checks
+- **Matthew Pincay (`@mpincay619`):** Built `public/group-business-a.html`, `public/group-business-b.html`, and `public/group-business.js` (`localStorage` quote persistence). *(Checked Rajveer's mobile/brand token alignment)*
+- **Rajveer Sharma (`@rajveer-r-sharma`):** Verified shared brand styling (`styles.css`), demo service labeling, and `375px` mobile layout responsiveness. *(Checked Matthew's quote form validation)*
+- **Jishnu Mukherjee (`@JishnuMukh`):** Executed outside-team peer walkthrough, keyboard `Tab`/`Enter` check, and reload persistence verification. *(Checked HTML validation & Playwright checks)*
+
+### Live Versions & Repository Setup
+- **Version A (Instant Quote Estimator):** `https://mpincay619.github.io/is117-brand-studio/group-business-a.html`
+- **Version B (Package Tier Comparison):** `https://mpincay619.github.io/is117-brand-studio/group-business-b.html`
+- **Repository:** `https://github.com/mpincay619/is117-brand-studio` (static files in `public/` deployed automatically via GitHub Pages).
+- **Demo & Privacy Labeling:** Both pages clearly state **Demo Service** and instruct users not to enter real tax IDs or payment details.
+
+### Peer Walkthrough, Checks & Chosen Launch Version
+- **Unassisted Outside-Team Walkthrough:** Asked a classmate outside the group to request a 50-unit bulk tee quote in both versions without coaching, reload the browser, and locate the saved quote ID (`B2B-XXXXX`).
+- **What Happened:** In Version A, the tester went straight into the estimator form and saved a quote in ~20 seconds; in Version B, the tester read the bulleted package list first before scrolling down to select the same package again in the dropdown. Both persisted cleanly across page reloads.
+- **Check Results:** Passed `npx.cmd html-validate "public/group-business-a.html" "public/group-business-b.html"`, passed `npm.cmd run test:e2e`, verified keyboard focus order, and confirmed zero horizontal overflow at `375px`.
+- **Chosen Version to Launch — Version A (`group-business-a.html`):** Selected Version A because placing the tier selector directly inside the unified estimator eliminates duplicate scanning and gets buyers to a saved quote faster.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TENSILE Group Business — Version A (Instant Estimator)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="group-business.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <a class="brand-link" href="index.html" aria-label="TENSILE storefront home">
+        <img class="wordmark" src="assets/wordmark.svg" alt="TENSILE wordmark" width="175" height="26">
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Shop</a>
+        <a class="nav-link" href="group-business-a.html" aria-current="page">Group Business A</a>
+        <a class="nav-link" href="group-business-b.html">Group Business B</a>
+        <a class="nav-link" href="portfolio-a.html">Portfolio</a>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="page-hero">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Demo Service — Version A (Recommended)</p>
+        <h1>Instant Bulk Apparel Quote Estimator</h1>
+        <p class="hero-summary">
+          Demo B2B service for custom team and event orders (minimum 25 units). Do not enter real tax IDs or payment info.
+        </p>
+      </section>
+
+      <section aria-labelledby="estimator-heading">
+        <h2 id="estimator-heading">1. Configure Demo Quote</h2>
+        <form id="b2b-quote-form" data-version="Version A (Estimator)" novalidate>
+          <p>
+            <label for="company-name">Company or Team Name</label><br>
+            <input id="company-name" name="company" type="text" placeholder="Acme Studio Demo" required>
+          </p>
+          <p>
+            <label for="work-email">Work Email</label><br>
+            <input id="work-email" name="email" type="email" placeholder="jordan@example.com" required>
+          </p>
+          <p>
+            <label for="package-tier">Apparel Tier</label><br>
+            <select id="package-tier" name="tier">
+              <option value="280 GSM Heavyweight Tee ($28/unit)" data-price="28">280 GSM Heavyweight Tee ($28/unit)</option>
+              <option value="420 GSM French Terry Hoodie ($52/unit)" data-price="52">420 GSM French Terry Hoodie ($52/unit)</option>
+              <option value="Full Event Kit Tee + Tote ($36/unit)" data-price="36">Full Event Kit: Tee + Tote ($36/unit)</option>
+            </select>
+          </p>
+          <p>
+            <label for="unit-qty">Quantity (min 25 units)</label><br>
+            <input id="unit-qty" name="quantity" type="number" min="25" max="500" value="50" required>
+          </p>
+          <button type="submit">Save Demo Quote</button>
+          <button type="button" id="clear-quotes-btn">Clear Saved Demo Quotes</button>
+        </form>
+        <p id="quote-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="saved-heading">
+        <h2 id="saved-heading">2. Saved Demo Quotes (Persists After Reload)</h2>
+        <div id="saved-quotes-list"></div>
+      </section>
+    </main>
+  </body>
+</html>
