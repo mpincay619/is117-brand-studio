@@ -204,3 +204,29 @@
 - **Walkthrough & Friction Point:** During a walkthrough checking target role, individual contribution, case studies, résumé, profiles, and repositories on `portfolio-a.html`, finding section jump targets required scrolling down because the top navigation lacked direct anchor links for case studies, résumé, and profiles/repos.
 - **Change Made:** Added direct jump links (`#case-studies`, `#resume`, `#profiles`) to `<nav class="main-nav">` in `public/portfolio-a.html` and ensured group work status and individual contribution remain clearly labeled.
 - **Retry & Checks:** Retried navigating `portfolio-a.html`, verified mobile layout (`375px` width, zero horizontal overflow) and links, and ran `html-validate` and `npm.cmd run test:e2e`.
+
+## Group Business Plan
+
+### Team Roster & Contribution Division
+- **Matthew Pincay (`@mpincay619`):** Frontend architecture, `group-business-a.html` / `group-business-b.html` implementation, and `localStorage` quote persistence. *(Reviews: Design & QA)*
+- **Rajveer Sharma (`@rajveer-r-sharma`):** Shared customer persona research, brand styling alignment, and mobile viewport/contrast review. *(Reviews: Code & Accessibility)*
+- **Jishnu Mukherjee (`@JishnuMukh`):** User story acceptance criteria, keyboard navigation audit, and peer walkthrough verification. *(Reviews: Research & User Stories)*
+
+### Customer, Goal & Two Approaches Compared
+- **Customer & Goal:** Small-business operations manager (`Jordan, 34`) looking to request a custom bulk apparel/branding quote (`50–200 units`) and view an itemized estimate without calling a sales rep.
+- **Outcome:** A clear, itemized demo quote confirmation screen with a saved reference ID and estimated turnaround date that persists across page reloads.
+- **Approach A (Recommended — Interactive Instant Quote Estimator, `group-business-a.html`):** Single-page step-by-step estimator with live unit pricing, size/print breakdown, and instant saved quote summary. *Tools needed:* Semantic HTML5, CSS Grid/Flexbox, vanilla JavaScript (`localStorage`), `html-validate`, Playwright.
+- **Approach B (Comparison — Multi-Section Package Tier Selector, `group-business-b.html`):** Side-by-side starter/growth/enterprise package cards that pre-fill a compact inquiry drawer. *Tools needed:* Semantic HTML5, CSS custom properties, vanilla JavaScript form validation, `html-validate`.
+
+### User Stories & Persistence Plan
+1. **Select Package & Quantity:** As a business buyer, I choose an apparel tier and enter unit count (`25–500`), and I see the per-unit discount and total update immediately.
+2. **Submit Demo Quote Request:** As a buyer, I enter my company name and work email and click **Save Demo Quote**, and I see a confirmation banner with a generated quote reference ID (`B2B-XXXXX`).
+3. **Reload & Retrieve Saved Quote:** As a returning buyer, I reload the page and see my saved quote under **Saved Demo Quotes** without re-entering details.
+4. **Validation & Error Guard:** As a buyer, if I submit with a quantity below minimum (`< 25`) or an invalid email, I see an inline error message and nothing saves to storage.
+- **JavaScript Storage & Retrieval Plan:** `localStorage.setItem("tensile_b2b_quotes", JSON.stringify(quotesArray))` stores `{ id, company, email, tier, quantity, total, timestamp }`. On `DOMContentLoaded`, `JSON.parse(localStorage.getItem("tensile_b2b_quotes") || "[]")` reads the array and renders the **Saved Demo Quotes** list.
+
+### Quality, Accessibility, Privacy & Measurement Plan
+- **Peer Task Check & AI Revision:** Roleplayed the buyer quote flow with a peer to confirm the minimum quantity rule was obvious before submission; revised initial AI draft to remove bloated multi-step modals in favor of a single-screen estimator.
+- **Keyboard & Phone Checks:** Verify full `Tab` / `Shift+Tab` / `Enter` flow with visible `:focus-visible` rings, and test at `375px` mobile width with zero horizontal overflow.
+- **Private Data Protection:** Use placeholder demo company data only, enforce a visible **Demo only — do not enter real tax IDs or payment info** notice, and include a **Clear Saved Demo Quotes** button to wipe `localStorage`.
+- **Measurement Plan:** Measure **Quote Completion Rate** (percentage of visitors who interact with the tier selector and save a valid demo quote) using lightweight client-side event counters (`localStorage` session counter) and Playwright end-to-end flow checks.
