@@ -249,3 +249,18 @@
 - **What Happened:** In Version A, the tester went straight into the estimator form and saved a quote in ~20 seconds; in Version B, the tester read the bulleted package list first before scrolling down to select the same package again in the dropdown. Both persisted cleanly across page reloads.
 - **Check Results:** Passed `npx.cmd html-validate "public/group-business-a.html" "public/group-business-b.html"`, passed `npm.cmd run test:e2e`, verified keyboard focus order, and confirmed zero horizontal overflow at `375px`.
 - **Chosen Version to Launch — Version A (`group-business-a.html`):** Selected Version A because placing the tier selector directly inside the unified estimator eliminates duplicate scanning and gets buyers to a saved quote faster.
+
+## Group Business Improve
+
+### Team Contributions, Cross-Checks & Setup
+- **Matthew Pincay (`@mpincay619`):** Implemented the live `#live-estimate` total preview and `#saved-heading` navigation link in `public/group-business-a.html` and `public/group-business.js`. *(Checked Rajveer's mobile layout & privacy notice)*
+- **Rajveer Sharma (`@rajveer-r-sharma`):** Verified responsive wrapping at `375px` width and confirmed demo-only data warnings remain prominent. *(Checked Matthew's live calculation logic)*
+- **Jishnu Mukherjee (`@JishnuMukh`):** Conducted the initial and retry outside-team walkthroughs and verified `html-validate` and reload persistence. *(Checked GitHub Issue `#5` trace and live URLs)*
+- **Repository & Live Versions:** Hosted in `https://github.com/mpincay619/is117-brand-studio` (`public/` deployed via GitHub Pages). Chosen launch version: **Version A** (`https://mpincay619.github.io/is117-brand-studio/group-business-a.html`), with **Version B** (`https://mpincay619.github.io/is117-brand-studio/group-business-b.html`) kept live for comparison.
+- **AI Help & Remaining Work:** Used AI assistant to structure semantic HTML/JS snippets and `SPEC.md` acceptance checks; manually tested every input, edge case, and `localStorage` reload in Chrome. *Remaining work:* Connect backend email notification webhook if transitioning from demo service to production.
+
+### Peer Issue, Fix & Retry Results
+- **Linked GitHub Issue:** Issue `#5` (`GROUP BUSINESS IMPROVE: Add live estimated total preview and Saved quotes jump link on group-business-a.html`).
+- **Walkthrough & Friction Point:** When a classmate outside the team tested `group-business-a.html` without coaching, they noticed the estimated total didn't appear until after clicking **Save Demo Quote**, and after reloading they had to scroll past the form to reach **Saved Demo Quotes**.
+- **Change Made:** Added a live `#live-estimate` readout inside the form that updates immediately on tier or quantity change, plus a **Saved quotes** jump link (`#saved-heading`) in `<nav class="main-nav">`.
+- **Retry & Checks:** Reviewer retried configuring a 60-unit hoodie quote, saw the live total update before submitting, reloaded the page, and jumped directly to **Saved Demo Quotes** via the top navigation. Passed `npx.cmd html-validate "public/group-business-a.html" "public/group-business-b.html"` and `npm.cmd run test:e2e`.

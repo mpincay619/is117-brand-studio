@@ -33,20 +33,41 @@ function renderSavedQuotes() {
     .join("");
 }
 
+function updateLiveEstimate() {
+  const estimateEl = document.getElementById("live-estimate");
+  const tierEl = document.getElementById("package-tier");
+  const qtyEl = document.getElementById("unit-qty");
+  if (!estimateEl || !tierEl || !qtyEl) return;
+
+  const unitPrice = Number(tierEl.selectedOptions[0].dataset.price || 28);
+  const qty = Number(qtyEl.value);
+  if (Number.isNaN(qty) || qty < 25) {
+    estimateEl.innerHTML = "<strong>Live Estimate:</strong> Enter at least 25 units to calculate total.";
+    return;
+  }
+  const total = (qty * unitPrice).toLocaleString("en-US");
+  estimateEl.innerHTML = `<strong>Live Estimate:</strong> $${total} USD (${qty} units &times; $${unitPrice}/unit)`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderSavedQuotes();
+  updateLiveEstimate();
 
   const form = document.getElementById("b2b-quote-form");
   const statusEl = document.getElementById("quote-status");
   const clearBtn = document.getElementById("clear-quotes-btn");
+  const tierEl = document.getElementById("package-tier");
+  const qtyEl = document.getElementById("unit-qty");
+
+  if (tierEl) tierEl.addEventListener("change", updateLiveEstimate);
+  if (qtyEl) qtyEl.addEventListener("input", updateLiveEstimate);
 
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const company = document.getElementById("company-name").value.trim();
       const email = document.getElementById("work-email").value.trim();
-      const tierEl = document.getElementById("package-tier");
-      const qty = Number(document.getElementById("unit-qty").value);
+      const qty = Number(qtyEl.value);
       const version = form.dataset.version || "Version A";
 
       if (!company || !email.includes("@") || Number.isNaN(qty) || qty < 25) {
