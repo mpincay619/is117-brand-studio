@@ -1,0 +1,211 @@
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--ink, #171a18);
+}
+
+.brand-name span {
+  background-color: #2e7d32;
+  color: #fff;
+  padding: 0 0.2em;
+  margin-left: 0.08em;
+}
+
+.profile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  color: var(--ink, #171a18);
+  border-radius: 6px;
+}
+
+.profile-icon:hover {
+  background-color: var(--accent, #e3ef56);
+}
+
+.portfolio-hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+  padding-block: 3.5rem 4rem;
+  border-bottom: 1px solid rgb(23 26 24 / 14%);
+}
+
+.portfolio-hero h1 {
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  line-height: 1.05;
+  margin-block: 0.75rem 1rem;
+}
+
+.portfolio-hero .eyebrow .status-dot {
+  background-color: #2e7d32;
+}
+
+.role-line {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-visual-card {
+  margin: 0;
+  background: #fff;
+  border: 1.5px solid #1b5e20;
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 6px 6px 0 #2e7d32;
+}
+
+.hero-visual-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-block: 0.75rem;
+}
+
+.hero-visual-card figcaption {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgb(23 26 24 / 12%);
+}
+
+.portfolio-work {
+  padding-block: 4rem;
+  border-bottom: 1px solid rgb(23 26 24 / 14%);
+}
+
+.showcase-card {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid var(--ink, #171a18);
+  border-radius: 14px;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.showcase-reverse {
+  grid-template-columns: 1.25fr 0.95fr;
+}
+
+.showcase-media {
+  margin: 0;
+  background: var(--paper, #f6f5f0);
+  border: 1px solid rgb(23 26 24 / 15%);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.showcase-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.b2b-preview-box {
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.b2b-preview-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.b2b-preview-stat {
+  font-size: 1.05rem;
+  background: var(--accent, #e3ef56);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.b2b-preview-meta {
+  font-size: 0.875rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.skill-pills {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-pills li {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #edf5ee;
+  border: 1px solid rgb(27 94 32 / 30%);
+  color: #171a18;
+}
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  padding-block: 4rem;
+  border-bottom: 1px solid rgb(23 26 24 / 14%);
+}
+
+.skills-card {
+  background: #fff;
+  border: 1.5px solid var(--ink, #171a18);
+  border-radius: 14px;
+  padding: 1.75rem;
+}
+
+.resume-section {
+  padding-block: 4rem;
+}
+
+.portfolio-footer {
+  padding-block: 3.5rem 4rem;
+  border-top: 2px solid var(--ink, #171a18);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-col a {
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.footer-col a:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 820px) {
+  .portfolio-hero,
+  .showcase-card,
+  .showcase-reverse,
+  .about-section,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
