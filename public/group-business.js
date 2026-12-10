@@ -19,7 +19,8 @@ function renderSavedQuotes() {
   if (!list) return;
   const quotes = getSavedQuotes();
   if (quotes.length === 0) {
-    list.innerHTML = "<p>No saved demo quotes yet. Submit a quote above and reload to test persistence.</p>";
+    list.innerHTML =
+      "<p>No saved demo quotes yet. Submit a quote above and reload to test persistence.</p>";
     return;
   }
   list.innerHTML = quotes
@@ -28,7 +29,7 @@ function renderSavedQuotes() {
         `<article style="border:1px solid currentColor;padding:12px;margin-bottom:10px;">
           <strong>${q.id}</strong> — ${q.company} (${q.email})<br />
           <span>Version: ${q.version} | Tier: ${q.tier} | Qty: ${q.quantity} units | Est. Total: $${q.total} USD</span>
-        </article>`
+        </article>`,
     )
     .join("");
 }
@@ -42,7 +43,8 @@ function updateLiveEstimate() {
   const unitPrice = Number(tierEl.selectedOptions[0].dataset.price || 28);
   const qty = Number(qtyEl.value);
   if (Number.isNaN(qty) || qty < 25) {
-    estimateEl.innerHTML = "<strong>Live Estimate:</strong> Enter at least 25 units to calculate total.";
+    estimateEl.innerHTML =
+      "<strong>Live Estimate:</strong> Enter at least 25 units to calculate total.";
     return;
   }
   const total = (qty * unitPrice).toLocaleString("en-US");
@@ -72,7 +74,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!company || !email.includes("@") || Number.isNaN(qty) || qty < 25) {
         if (statusEl) {
-          statusEl.textContent = "Please enter a company name, valid email, and at least 25 units.";
+          statusEl.textContent =
+            "Please enter a company name, valid email, and at least 25 units.";
         }
         return;
       }
@@ -81,7 +84,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const total = qty * unitPrice;
       const id = `B2B-${Math.floor(10000 + Math.random() * 90000)}`;
 
-      saveQuote({ id, company, email, tier: tierEl.value, quantity: qty, total, version });
+      saveQuote({
+        id,
+        company,
+        email,
+        tier: tierEl.value,
+        quantity: qty,
+        total,
+        version,
+      });
       if (statusEl) {
         statusEl.textContent = `Saved demo quote ${id} for ${company} ($${total} USD). Reload page to verify persistence.`;
       }
@@ -92,7 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
-      if (statusEl) statusEl.textContent = "Cleared saved demo quotes from browser storage.";
+      if (statusEl)
+        statusEl.textContent =
+          "Cleared saved demo quotes from browser storage.";
       renderSavedQuotes();
     });
   }

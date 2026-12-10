@@ -1,68 +1,125 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TENSILE Group Business — Version B (Package Tiers)</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
     <script src="group-business.js" defer></script>
   </head>
   <body>
     <header class="site-header wrap">
-      <a class="brand-link" href="index.html" aria-label="TENSILE storefront home">
-        <img class="wordmark" src="assets/wordmark.svg" alt="TENSILE wordmark" width="175" height="26">
+      <a
+        class="brand-link"
+        href="index.html"
+        aria-label="TENSILE storefront home"
+      >
+        <img
+          class="wordmark"
+          src="assets/wordmark.svg"
+          alt="TENSILE wordmark"
+          width="175"
+          height="26"
+        />
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a class="nav-link" href="index.html">Shop</a>
         <a class="nav-link" href="group-business-a.html">Group Business A</a>
-        <a class="nav-link" href="group-business-b.html" aria-current="page">Group Business B</a>
+        <a class="nav-link" href="group-business-b.html" aria-current="page"
+          >Group Business B</a
+        >
         <a class="nav-link" href="portfolio-a.html">Portfolio</a>
       </nav>
     </header>
 
     <main id="main" class="wrap">
       <section class="page-hero">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Demo Service — Version B (Package Cards)</p>
+        <p class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span> Demo Service —
+          Version B (Package Cards)
+        </p>
         <h1>Compare Bulk Apparel Packages</h1>
         <p class="hero-summary">
-          Demo B2B comparison layout. Review fixed package tiers below, then lock in a demo quote request.
+          Demo B2B comparison layout. Review fixed package tiers below, then
+          lock in a demo quote request.
         </p>
       </section>
 
       <section aria-labelledby="tiers-heading">
         <h2 id="tiers-heading">Package Tiers Overview</h2>
         <ul>
-          <li><strong>Starter Tee Pack ($28/unit):</strong> 280 GSM heavyweight cotton tee with 1-color chest print.</li>
-          <li><strong>Event Kit Bundle ($36/unit):</strong> Heavyweight tee plus heavyweight canvas tote bag.</li>
-          <li><strong>Studio Hoodie Pack ($52/unit):</strong> 420 GSM loopback fleece hoodie with woven label.</li>
+          <li>
+            <strong>Starter Tee Pack ($28/unit):</strong> 280 GSM heavyweight
+            cotton tee with 1-color chest print.
+          </li>
+          <li>
+            <strong>Event Kit Bundle ($36/unit):</strong> Heavyweight tee plus
+            heavyweight canvas tote bag.
+          </li>
+          <li>
+            <strong>Studio Hoodie Pack ($52/unit):</strong> 420 GSM loopback
+            fleece hoodie with woven label.
+          </li>
         </ul>
       </section>
 
       <section aria-labelledby="inquiry-heading">
         <h2 id="inquiry-heading">Lock In Demo Package Quote</h2>
-        <form id="b2b-quote-form" data-version="Version B (Package Cards)" novalidate>
+        <form
+          id="b2b-quote-form"
+          data-version="Version B (Package Cards)"
+          novalidate
+        >
           <p>
-            <label for="package-tier">Choose Package</label><br>
+            <label for="package-tier">Choose Package</label><br />
             <select id="package-tier" name="tier">
-              <option value="Starter Tee Pack ($28/unit)" data-price="28">Starter Tee Pack ($28/unit)</option>
-              <option value="Event Kit Bundle ($36/unit)" data-price="36">Event Kit Bundle ($36/unit)</option>
-              <option value="Studio Hoodie Pack ($52/unit)" data-price="52">Studio Hoodie Pack ($52/unit)</option>
+              <option value="Starter Tee Pack ($28/unit)" data-price="28">
+                Starter Tee Pack ($28/unit)
+              </option>
+              <option value="Event Kit Bundle ($36/unit)" data-price="36">
+                Event Kit Bundle ($36/unit)
+              </option>
+              <option value="Studio Hoodie Pack ($52/unit)" data-price="52">
+                Studio Hoodie Pack ($52/unit)
+              </option>
             </select>
           </p>
           <p>
-            <label for="unit-qty">Team Size / Units (min 25)</label><br>
-            <input id="unit-qty" name="quantity" type="number" min="25" max="500" value="75" required>
+            <label for="unit-qty">Team Size / Units (min 25)</label><br />
+            <input
+              id="unit-qty"
+              name="quantity"
+              type="number"
+              min="25"
+              max="500"
+              value="75"
+              required
+            />
           </p>
           <p>
-            <label for="company-name">Organization Name</label><br>
-            <input id="company-name" name="company" type="text" placeholder="Northside Design Demo" required>
+            <label for="company-name">Organization Name</label><br />
+            <input
+              id="company-name"
+              name="company"
+              type="text"
+              placeholder="Northside Design Demo"
+              required
+            />
           </p>
           <p>
-            <label for="work-email">Contact Email</label><br>
-            <input id="work-email" name="email" type="email" placeholder="ops@example.com" required>
+            <label for="work-email">Contact Email</label><br />
+            <input
+              id="work-email"
+              name="email"
+              type="email"
+              placeholder="ops@example.com"
+              required
+            />
           </p>
           <button type="submit">Request Demo Quote</button>
-          <button type="button" id="clear-quotes-btn">Clear Saved Demo Quotes</button>
+          <button type="button" id="clear-quotes-btn">
+            Clear Saved Demo Quotes
+          </button>
         </form>
         <p id="quote-status" role="status" aria-live="polite"></p>
       </section>

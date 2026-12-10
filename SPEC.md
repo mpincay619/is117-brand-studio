@@ -208,24 +208,29 @@
 ## Group Business Plan
 
 ### Team Roster & Contribution Division
-- **Matthew Pincay (`@mpincay619`):** Frontend architecture, `group-business-a.html` / `group-business-b.html` implementation, and `localStorage` quote persistence. *(Reviews: Design & QA)*
-- **Rajveer Sharma (`@rajveer-r-sharma`):** Shared customer persona research, brand styling alignment, and mobile viewport/contrast review. *(Reviews: Code & Accessibility)*
-- **Jishnu Mukherjee (`@JishnuMukh`):** User story acceptance criteria, keyboard navigation audit, and peer walkthrough verification. *(Reviews: Research & User Stories)*
+
+- **Matthew Pincay (`@mpincay619`):** Frontend architecture, `group-business-a.html` / `group-business-b.html` implementation, and `localStorage` quote persistence. _(Reviews: Design & QA)_
+- **Rajveer Sharma (`@rajveer-r-sharma`):** Shared customer persona research, brand styling alignment, and mobile viewport/contrast review. _(Reviews: Code & Accessibility)_
+- **Jishnu Mukherjee (`@JishnuMukh`):** User story acceptance criteria, keyboard navigation audit, and peer walkthrough verification. _(Reviews: Research & User Stories)_
 
 ### Customer, Goal & Two Approaches Compared
+
 - **Customer & Goal:** Small-business operations manager (`Jordan, 34`) looking to request a custom bulk apparel/branding quote (`50–200 units`) and view an itemized estimate without calling a sales rep.
 - **Outcome:** A clear, itemized demo quote confirmation screen with a saved reference ID and estimated turnaround date that persists across page reloads.
-- **Approach A (Recommended — Interactive Instant Quote Estimator, `group-business-a.html`):** Single-page step-by-step estimator with live unit pricing, size/print breakdown, and instant saved quote summary. *Tools needed:* Semantic HTML5, CSS Grid/Flexbox, vanilla JavaScript (`localStorage`), `html-validate`, Playwright.
-- **Approach B (Comparison — Multi-Section Package Tier Selector, `group-business-b.html`):** Side-by-side starter/growth/enterprise package cards that pre-fill a compact inquiry drawer. *Tools needed:* Semantic HTML5, CSS custom properties, vanilla JavaScript form validation, `html-validate`.
+- **Approach A (Recommended — Interactive Instant Quote Estimator, `group-business-a.html`):** Single-page step-by-step estimator with live unit pricing, size/print breakdown, and instant saved quote summary. _Tools needed:_ Semantic HTML5, CSS Grid/Flexbox, vanilla JavaScript (`localStorage`), `html-validate`, Playwright.
+- **Approach B (Comparison — Multi-Section Package Tier Selector, `group-business-b.html`):** Side-by-side starter/growth/enterprise package cards that pre-fill a compact inquiry drawer. _Tools needed:_ Semantic HTML5, CSS custom properties, vanilla JavaScript form validation, `html-validate`.
 
 ### User Stories & Persistence Plan
+
 1. **Select Package & Quantity:** As a business buyer, I choose an apparel tier and enter unit count (`25–500`), and I see the per-unit discount and total update immediately.
 2. **Submit Demo Quote Request:** As a buyer, I enter my company name and work email and click **Save Demo Quote**, and I see a confirmation banner with a generated quote reference ID (`B2B-XXXXX`).
 3. **Reload & Retrieve Saved Quote:** As a returning buyer, I reload the page and see my saved quote under **Saved Demo Quotes** without re-entering details.
 4. **Validation & Error Guard:** As a buyer, if I submit with a quantity below minimum (`< 25`) or an invalid email, I see an inline error message and nothing saves to storage.
+
 - **JavaScript Storage & Retrieval Plan:** `localStorage.setItem("tensile_b2b_quotes", JSON.stringify(quotesArray))` stores `{ id, company, email, tier, quantity, total, timestamp }`. On `DOMContentLoaded`, `JSON.parse(localStorage.getItem("tensile_b2b_quotes") || "[]")` reads the array and renders the **Saved Demo Quotes** list.
 
 ### Quality, Accessibility, Privacy & Measurement Plan
+
 - **Peer Task Check & AI Revision:** Roleplayed the buyer quote flow with a peer to confirm the minimum quantity rule was obvious before submission; revised initial AI draft to remove bloated multi-step modals in favor of a single-screen estimator.
 - **Keyboard & Phone Checks:** Verify full `Tab` / `Shift+Tab` / `Enter` flow with visible `:focus-visible` rings, and test at `375px` mobile width with zero horizontal overflow.
 - **Private Data Protection:** Use placeholder demo company data only, enforce a visible **Demo only — do not enter real tax IDs or payment info** notice, and include a **Clear Saved Demo Quotes** button to wipe `localStorage`.
@@ -234,17 +239,20 @@
 ## Group Business Build A/B
 
 ### Team Contributions & Cross-Checks
-- **Matthew Pincay (`@mpincay619`):** Built `public/group-business-a.html`, `public/group-business-b.html`, and `public/group-business.js` (`localStorage` quote persistence). *(Checked Rajveer's mobile/brand token alignment)*
-- **Rajveer Sharma (`@rajveer-r-sharma`):** Verified shared brand styling (`styles.css`), demo service labeling, and `375px` mobile layout responsiveness. *(Checked Matthew's quote form validation)*
-- **Jishnu Mukherjee (`@JishnuMukh`):** Executed outside-team peer walkthrough, keyboard `Tab`/`Enter` check, and reload persistence verification. *(Checked HTML validation & Playwright checks)*
+
+- **Matthew Pincay (`@mpincay619`):** Built `public/group-business-a.html`, `public/group-business-b.html`, and `public/group-business.js` (`localStorage` quote persistence). _(Checked Rajveer's mobile/brand token alignment)_
+- **Rajveer Sharma (`@rajveer-r-sharma`):** Verified shared brand styling (`styles.css`), demo service labeling, and `375px` mobile layout responsiveness. _(Checked Matthew's quote form validation)_
+- **Jishnu Mukherjee (`@JishnuMukh`):** Executed outside-team peer walkthrough, keyboard `Tab`/`Enter` check, and reload persistence verification. _(Checked HTML validation & Playwright checks)_
 
 ### Live Versions & Repository Setup
+
 - **Version A (Instant Quote Estimator):** `https://mpincay619.github.io/is117-brand-studio/group-business-a.html`
 - **Version B (Package Tier Comparison):** `https://mpincay619.github.io/is117-brand-studio/group-business-b.html`
 - **Repository:** `https://github.com/mpincay619/is117-brand-studio` (static files in `public/` deployed automatically via GitHub Pages).
 - **Demo & Privacy Labeling:** Both pages clearly state **Demo Service** and instruct users not to enter real tax IDs or payment details.
 
 ### Peer Walkthrough, Checks & Chosen Launch Version
+
 - **Unassisted Outside-Team Walkthrough:** Asked a classmate outside the group to request a 50-unit bulk tee quote in both versions without coaching, reload the browser, and locate the saved quote ID (`B2B-XXXXX`).
 - **What Happened:** In Version A, the tester went straight into the estimator form and saved a quote in ~20 seconds; in Version B, the tester read the bulleted package list first before scrolling down to select the same package again in the dropdown. Both persisted cleanly across page reloads.
 - **Check Results:** Passed `npx.cmd html-validate "public/group-business-a.html" "public/group-business-b.html"`, passed `npm.cmd run test:e2e`, verified keyboard focus order, and confirmed zero horizontal overflow at `375px`.
@@ -253,13 +261,15 @@
 ## Group Business Improve
 
 ### Team Contributions, Cross-Checks & Setup
-- **Matthew Pincay (`@mpincay619`):** Implemented the live `#live-estimate` total preview and `#saved-heading` navigation link in `public/group-business-a.html` and `public/group-business.js`. *(Checked Rajveer's mobile layout & privacy notice)*
-- **Rajveer Sharma (`@rajveer-r-sharma`):** Verified responsive wrapping at `375px` width and confirmed demo-only data warnings remain prominent. *(Checked Matthew's live calculation logic)*
-- **Jishnu Mukherjee (`@JishnuMukh`):** Conducted the initial and retry outside-team walkthroughs and verified `html-validate` and reload persistence. *(Checked GitHub Issue `#5` trace and live URLs)*
+
+- **Matthew Pincay (`@mpincay619`):** Implemented the live `#live-estimate` total preview and `#saved-heading` navigation link in `public/group-business-a.html` and `public/group-business.js`. _(Checked Rajveer's mobile layout & privacy notice)_
+- **Rajveer Sharma (`@rajveer-r-sharma`):** Verified responsive wrapping at `375px` width and confirmed demo-only data warnings remain prominent. _(Checked Matthew's live calculation logic)_
+- **Jishnu Mukherjee (`@JishnuMukh`):** Conducted the initial and retry outside-team walkthroughs and verified `html-validate` and reload persistence. _(Checked GitHub Issue `#5` trace and live URLs)_
 - **Repository & Live Versions:** Hosted in `https://github.com/mpincay619/is117-brand-studio` (`public/` deployed via GitHub Pages). Chosen launch version: **Version A** (`https://mpincay619.github.io/is117-brand-studio/group-business-a.html`), with **Version B** (`https://mpincay619.github.io/is117-brand-studio/group-business-b.html`) kept live for comparison.
-- **AI Help & Remaining Work:** Used AI assistant to structure semantic HTML/JS snippets and `SPEC.md` acceptance checks; manually tested every input, edge case, and `localStorage` reload in Chrome. *Remaining work:* Connect backend email notification webhook if transitioning from demo service to production.
+- **AI Help & Remaining Work:** Used AI assistant to structure semantic HTML/JS snippets and `SPEC.md` acceptance checks; manually tested every input, edge case, and `localStorage` reload in Chrome. _Remaining work:_ Connect backend email notification webhook if transitioning from demo service to production.
 
 ### Peer Issue, Fix & Retry Results
+
 - **Linked GitHub Issue:** Issue `#5` (`GROUP BUSINESS IMPROVE: Add live estimated total preview and Saved quotes jump link on group-business-a.html`).
 - **Walkthrough & Friction Point:** When a classmate outside the team tested `group-business-a.html` without coaching, they noticed the estimated total didn't appear until after clicking **Save Demo Quote**, and after reloading they had to scroll past the form to reach **Saved Demo Quotes**.
 - **Change Made:** Added a live `#live-estimate` readout inside the form that updates immediately on tier or quantity change, plus a **Saved quotes** jump link (`#saved-heading`) in `<nav class="main-nav">`.
