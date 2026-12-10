@@ -3,11 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TENSILE Group Business — Version A (Instant Estimator)</title>
+    <meta
+      name="description"
+      content="TENSILE B2B — Instant bulk apparel quote estimator with live unit pricing and persistent browser quote history."
+    />
+    <title>TENSILE B2B — Version A (Instant Bulk Quote Estimator)</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="styles.css" />
     <script src="group-business.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <aside class="starter-notice" aria-label="B2B demo notice">
+      <span>
+        <strong>TENSILE B2B / Demo Bulk Estimator (Version A).</strong>
+        Classroom prototype for custom team orders (25&ndash;500 units). Do not
+        enter real tax IDs or payment details.
+      </span>
+      <a href="group-business-b.html">
+        Compare Version B (Tier Catalog) <span aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>
+
     <header class="site-header wrap">
       <a
         class="brand-link"
@@ -33,97 +51,201 @@
       </nav>
     </header>
 
-    <main id="main" class="wrap">
-      <section class="page-hero">
+    <main id="main">
+      <section class="page-hero wrap" aria-labelledby="b2b-title">
         <p class="eyebrow">
-          <span class="status-dot" aria-hidden="true"></span> Demo Service —
-          Version A (Recommended)
+          <span class="status-dot" aria-hidden="true"></span> TENSILE B2B
+          &middot; Team &amp; Studio Orders (Min 25 Units)
         </p>
-        <h1>Instant Bulk Apparel Quote Estimator</h1>
+        <h1 id="b2b-title">Instant Bulk Apparel Quote Estimator.</h1>
         <p class="hero-summary">
-          Demo B2B service for custom team and event orders (minimum 25 units).
-          Do not enter real tax IDs or payment info.
+          Configure heavyweight blanks for design teams, campus clubs, and
+          events with real-time per-unit pricing and persistent
+          <code>localStorage</code> quote references.
         </p>
       </section>
 
-      <section aria-labelledby="estimator-heading">
-        <h2 id="estimator-heading">1. Configure Demo Quote</h2>
-        <form
-          id="b2b-quote-form"
-          data-version="Version A (Estimator)"
-          novalidate
-        >
-          <p>
-            <label for="company-name">Company or Team Name</label><br />
-            <input
-              id="company-name"
-              name="company"
-              type="text"
-              placeholder="Acme Studio Demo"
-              required
-            />
-          </p>
-          <p>
-            <label for="work-email">Work Email</label><br />
-            <input
-              id="work-email"
-              name="email"
-              type="email"
-              placeholder="jordan@example.com"
-              required
-            />
-          </p>
-          <p>
-            <label for="package-tier">Apparel Tier</label><br />
-            <select id="package-tier" name="tier">
-              <option
-                value="280 GSM Heavyweight Tee ($28/unit)"
-                data-price="28"
-              >
-                280 GSM Heavyweight Tee ($28/unit)
-              </option>
-              <option
-                value="420 GSM French Terry Hoodie ($52/unit)"
-                data-price="52"
-              >
-                420 GSM French Terry Hoodie ($52/unit)
-              </option>
-              <option
-                value="Full Event Kit Tee + Tote ($36/unit)"
-                data-price="36"
-              >
-                Full Event Kit: Tee + Tote ($36/unit)
-              </option>
-            </select>
-          </p>
-          <p>
-            <label for="unit-qty">Quantity (min 25 units)</label><br />
-            <input
-              id="unit-qty"
-              name="quantity"
-              type="number"
-              min="25"
-              max="500"
-              value="50"
-              required
-            />
-          </p>
-          <p id="live-estimate" aria-live="polite">
-            <strong>Live Estimate:</strong> $1,400 USD (50 units &times;
-            $28/unit)
-          </p>
-          <button type="submit">Save Demo Quote</button>
-          <button type="button" id="clear-quotes-btn">
-            Clear Saved Demo Quotes
-          </button>
-        </form>
-        <p id="quote-status" role="status" aria-live="polite"></p>
+      <section
+        class="guide-section wrap"
+        aria-labelledby="tiers-overview-heading"
+      >
+        <div class="section-heading">
+          <span class="section-number">01 / Wholesale Tiers</span>
+          <h2 id="tiers-overview-heading">Studio Garment Specifications</h2>
+          <p>Hypothetical wholesale unit rates for 25&ndash;500 piece runs.</p>
+        </div>
+        <div class="guide-content">
+          <span class="draft-label">Demo Service &middot; Instant Pricing</span>
+          <img
+            src="assets/tensile-b2b.jpg"
+            alt="Folded white heavyweight tees, forest green fleece hoodies, and canvas totes prepared for a bulk studio order"
+            width="1200"
+            height="800"
+          />
+          <div class="decision-grid">
+            <div>
+              <h3>280 GSM Heavyweight Tee</h3>
+              <p>
+                <strong>$28 / unit</strong> &middot; Boxy drop-shoulder cut in
+                combed cotton with a 1.25&quot; bound rib collar.
+              </p>
+            </div>
+            <div>
+              <h3>Event Kit (Tee + Tote)</h3>
+              <p>
+                <strong>$36 / unit</strong> &middot; Bundled 280 GSM studio tee
+                paired with a heavyweight raw canvas tote bag.
+              </p>
+            </div>
+            <div>
+              <h3>420 GSM French Terry Hoodie</h3>
+              <p>
+                <strong>$52 / unit</strong> &middot; Structured double-lined
+                hoodie in forest green or optic white.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="saved-heading">
-        <h2 id="saved-heading">2. Saved Demo Quotes (Persists After Reload)</h2>
-        <div id="saved-quotes-list"></div>
+      <section class="guide-section wrap" aria-labelledby="estimator-heading">
+        <div class="section-heading">
+          <span class="section-number">02 / Live Calculator</span>
+          <h2 id="estimator-heading">Configure Demo Quote</h2>
+          <p>
+            Adjust tier or quantity to preview total cost before saving a
+            reference ID.
+          </p>
+        </div>
+        <div class="guide-content">
+          <form
+            id="b2b-quote-form"
+            data-version="Version A (Estimator)"
+            novalidate
+          >
+            <dl class="product-facts">
+              <div>
+                <dt><label for="company-name">Company or Team Name</label></dt>
+                <dd>
+                  <input
+                    id="company-name"
+                    name="company"
+                    type="text"
+                    placeholder="Acme Studio Demo"
+                    required
+                  />
+                </dd>
+              </div>
+              <div>
+                <dt><label for="work-email">Work Email</label></dt>
+                <dd>
+                  <input
+                    id="work-email"
+                    name="email"
+                    type="email"
+                    placeholder="jordan@example.com"
+                    required
+                  />
+                </dd>
+              </div>
+              <div>
+                <dt><label for="package-tier">Apparel Tier</label></dt>
+                <dd>
+                  <select id="package-tier" name="tier">
+                    <option
+                      value="280 GSM Heavyweight Tee ($28/unit)"
+                      data-price="28"
+                    >
+                      280 GSM Heavyweight Tee ($28/unit)
+                    </option>
+                    <option
+                      value="420 GSM French Terry Hoodie ($52/unit)"
+                      data-price="52"
+                    >
+                      420 GSM French Terry Hoodie ($52/unit)
+                    </option>
+                    <option
+                      value="Full Event Kit Tee + Tote ($36/unit)"
+                      data-price="36"
+                    >
+                      Full Event Kit: Tee + Tote ($36/unit)
+                    </option>
+                  </select>
+                </dd>
+              </div>
+              <div>
+                <dt><label for="unit-qty">Quantity (min 25 units)</label></dt>
+                <dd>
+                  <input
+                    id="unit-qty"
+                    name="quantity"
+                    type="number"
+                    min="25"
+                    max="500"
+                    value="50"
+                    required
+                  />
+                </dd>
+              </div>
+            </dl>
+
+            <p id="live-estimate" class="hero-summary" aria-live="polite">
+              <strong>Live Estimate:</strong> $1,400 USD (50 units &times;
+              $28/unit)
+            </p>
+
+            <div class="button-samples">
+              <button class="button button-primary" type="submit">
+                Save Demo Quote <span aria-hidden="true">&rarr;</span>
+              </button>
+              <button
+                class="button button-secondary"
+                type="button"
+                id="clear-quotes-btn"
+              >
+                Clear Saved Demo Quotes
+              </button>
+            </div>
+          </form>
+          <p
+            id="quote-status"
+            class="guide-note"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+
+      <section class="guide-section wrap" aria-labelledby="saved-heading">
+        <div class="section-heading">
+          <span class="section-number">03 / Browser Storage</span>
+          <h2 id="saved-heading">Saved Demo Quotes</h2>
+          <p>
+            Stored in
+            <code>localStorage</code> (<code>tensile_b2b_quotes</code>) so quote
+            references persist after reloading.
+          </p>
+        </div>
+        <div class="guide-content">
+          <div id="saved-quotes-list"></div>
+        </div>
       </section>
     </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        TENSILE B2B <span class="footer-separator"> / </span> Matthew Pincay,
+        Rajveer Sharma &amp; Jishnu Mukherjee
+      </p>
+      <p class="footer-tagline">
+        Demo Bulk Estimator &middot;
+        <a href="group-business-b.html">Compare Version B</a>
+      </p>
+      <a
+        href="https://github.com/mpincay619/is117-brand-studio/blob/main/SPEC.md#group-business-improve"
+      >
+        Group Business Spec <span aria-hidden="true">&rarr;</span>
+      </a>
+    </footer>
   </body>
 </html>
