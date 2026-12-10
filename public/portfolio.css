@@ -156,6 +156,7 @@
 }
 
 .about-section {
+  align-items: start;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 2.5rem;
