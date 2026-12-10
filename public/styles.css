@@ -1507,3 +1507,31 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Emerald Green Personal Accent Overrides */
+.brand-name span {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+.portfolio-hero .eyebrow .status-dot {
+  background-color: #2e7d32;
+}
+
+.hero-visual-card {
+  border-color: #1b5e20;
+  box-shadow: 6px 6px 0 #2e7d32;
+}
+
+.hero-visual-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-block: 0.75rem;
+}
+
+.skill-pills li {
+  background: #edf5ee;
+  border-color: rgba(27, 94, 32, 0.3);
+  color: #171a18;
+}
